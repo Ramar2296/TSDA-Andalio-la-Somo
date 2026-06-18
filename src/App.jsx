@@ -1010,9 +1010,6 @@ const STEPS_SW=[
   {sw:"KUBUNI",en:"Design",min:"8–10"},
   {sw:"TATHMINI",en:"Realization",min:"5"},
 ];
-const STEP_SW=STEPS_SW.map(s=>s.sw);
-const STEP_EN=STEPS_SW.map(s=>s.en);
-const STEP_MIN=STEPS_SW.map(s=>s.min);
 const STEP_CLR=["#1a3a5c","#14532d","#7c3a00","#4a1a6e"];
 
 // Darasa color palette — all 4 standards (Fix: colors for all madarasa)
@@ -1026,11 +1023,9 @@ const buildHatua=(sh,eng)=>{
   if(!sh) return [{uf:"",uj:"",kig:""},{uf:"",uj:"",kig:""},{uf:"",uj:"",kig:""},{uf:"",uj:"",kig:""}];
   const mbinuArr=sh.mbinu.split(";").map(m=>m.trim()).filter(Boolean);
   const mbinu1=mbinuArr[0]||"";
-  const mbinu2=mbinuArr[1]||mbinu1;
   const mbinuRest=mbinuArr.slice(1);
   const zanaArr=sh.zana.split(",").map(z=>z.trim()).filter(Boolean);
   const zana1=zanaArr[0]||"";
-  const zana2=zanaArr[1]||zana1;
   const topic=sh.maelezo.length>70?sh.maelezo.slice(0,70)+"...":sh.maelezo;
 
   if(eng){
@@ -1102,7 +1097,6 @@ function MiniN({label,v,on}){return <div style={{textAlign:"center"}}><div style
 function Card({title,color,children}){return <div style={{background:"#fff",borderRadius:14,boxShadow:"0 2px 14px rgba(26,58,92,0.08)",marginBottom:20,overflow:"hidden"}}><div style={{background:`linear-gradient(90deg,${color},#1a3a5c)`,padding:"11px 20px"}}><span style={{color:"#fff",fontWeight:800,fontSize:14}}>{title}</span></div><div style={{padding:"18px 20px"}}>{children}</div></div>;}
 function G2({children}){return <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:14,marginBottom:14}}>{children}</div>;}
 function G4({children}){return <div style={{display:"grid",gridTemplateColumns:"repeat(4,1fr)",gap:12,marginBottom:14}}>{children}</div>;}
-function TA({label,v,on,rows=3,accent}){return <div style={{marginBottom:10}}><Lbl c={accent?"#14532d":null}>{label}</Lbl><textarea value={v} onChange={e=>on(e.target.value)} rows={rows} style={{...SI,border:`1.5px solid ${accent?"#2563a8":"#d0dcea"}`,background:accent?"#f4f8ff":"#fafcff",resize:"vertical",lineHeight:1.6}}/></div>;}
 function FilterStep({n,label,color,active,children}){return <div style={{display:"flex",gap:12,alignItems:"flex-start"}}><div style={{width:32,height:32,borderRadius:"50%",background:active?color:"#dde3ee",color:active?"#fff":"#aaa",display:"flex",alignItems:"center",justifyContent:"center",fontWeight:800,fontSize:14,flexShrink:0,marginTop:2,transition:"all 0.3s"}}>{n}</div><div style={{flex:1}}><Lbl>{label}</Lbl>{children}</div></div>;}
 
 // ═══════════════════════════════════════════════════════════════════════════════
@@ -1399,7 +1393,7 @@ function NewPg({profile,initial,onPreview,onBack}){
       const built=buildHatua(selSh,isEnglish);
       setF(p=>{const n={...p,hatua:built};LS.set("tsda_cur3",n);return n;});
     }
-  },[f.shughuli_n,f.somo]);
+  },[f.shughuli_n,f.somo,isEnglish,selSh]);
 
   const totalS=(parseInt(f.wasichana)||0)+(parseInt(f.wavulana)||0);
   const totalH=(parseInt(f.wasichanaH)||0)+(parseInt(f.wavulanaH)||0);
@@ -1753,7 +1747,7 @@ function PrevPg({andalio:a,style,pgSize,onEdit,onSave,onBack,onStyle,onPgSize}){
                         <td style={{border:"1px solid #ccc",padding:"7px 4px",textAlign:"center",fontWeight:700,fontSize:9,color:isC?"#333":STEP_CLR[i]}}>{step.min}<br/>{P.min}</td>
                         {[h?.uf,h?.uj].map((txt,j)=>(
                           <td key={j} style={{border:"1px solid #ccc",padding:"7px 7px",lineHeight:1.5}}>
-                            {(txt||"").split("\n").filter(Boolean).map((ln,k)=><div key={k} style={{marginBottom:2}}>• {ln.replace(/^[•\-]\s*/,"")}</div>)}
+                            {(txt||"").split("\n").filter(Boolean).map((ln,k)=><div key={k} style={{marginBottom:2}}>• {ln.replace(/^[•-]\s*/,"")}</div>)}
                           </td>
                         ))}
                         <td style={{border:"1px solid #ccc",padding:"7px 7px",background:h?.kig?(isC?"#fffde7":"#f0f9f4"):"#fafafa",color:h?.kig?"#111":"#aaa",fontStyle:h?.kig?"normal":"italic",lineHeight:1.5}}>{h?.kig||"—"}</td>
