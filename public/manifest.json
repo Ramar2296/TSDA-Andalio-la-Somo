@@ -1,0 +1,26 @@
+{
+  "short_name": "Andalio",
+  "name": "TSDA Andalio Engine",
+  "description": "Tengeneza Maandalio ya Somo — TET 2023",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "type": "image/png",
+      "sizes": "192x192",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "type": "image/png",
+      "sizes": "512x512",
+      "purpose": "any maskable"
+    }
+  ],
+  "start_url": ".",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#1a3a5c",
+  "background_color": "#0d1b2a",
+  "lang": "sw",
+  "categories": ["education", "productivity"]
+}
